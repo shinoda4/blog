@@ -2,8 +2,14 @@ class CommentsController < ApplicationController
   before_action :set_post
 
   def create
-    @post.comments.create!(comment_params)
-    redirect_to @post
+    @comment = @post.comments.build(comment_params)
+    @comment.user = current_user
+
+    if @comment.save
+      redirect_to @post, notice: "Comment was successfully created."
+    else
+      redirect_to @post, alert: "Comment was not created."
+    end
   end
 
   private

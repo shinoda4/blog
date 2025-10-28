@@ -10,6 +10,11 @@
   </div>
 
   <div>
+    <strong>Author:</strong>
+    <%= post.user.username %>
+  </div>
+
+  <div>
     <strong>Updated at:</strong>
     <%= time_tag post.updated_at, "data-local": "time", "data-format": "%B %e, %Y %l:%M%P" %>
   </div>
