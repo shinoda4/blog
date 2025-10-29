@@ -4,13 +4,16 @@
 
 <h1 class="">Posts</h1>
 
-<div id="posts">
-  <% @posts.each do |post| %>
-    <%= render post %>
-    <p>
-      <%= link_to "Show this post", post %>
-    </p>
-  <% end %>
-</div>
-
 <%= link_to "New post", new_post_path %>
+
+<%= turbo_stream_from "posts" %>
+
+<%= turbo_frame_tag "posts" do %>
+  <div id="posts">
+    <% @posts.each do |post| %>
+      <%= render partial: "posts/post_with_link", locals: { post: post } %>
+    <% end %>
+  </div>
+<% end %>
+
+<%= paginate @posts %>

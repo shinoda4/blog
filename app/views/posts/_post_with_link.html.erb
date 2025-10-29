@@ -1,0 +1,18 @@
+<%# app/views/posts/_post_with_link.html.erb %>
+
+<%= turbo_frame_tag post do %>
+  <div id="<%= dom_id(post) %>">
+    <h2><%= post.title %></h2>
+    <div>
+      <strong>Author:</strong>
+      <%= post.user.username %>
+    </div>
+
+    <div>
+      <strong>Date:</strong>
+      <%= post.updated_at %>
+    </div>
+    <%= link_to "Show this post", post, data: { turbo: false } %>
+    <hr>
+  </div>
+<% end %>

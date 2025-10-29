@@ -1,4 +1,4 @@
-<div id="<%= dom_id post %>">
+<div>
   <div>
     <strong>Title:</strong>
     <%= post.title %>
@@ -7,6 +7,10 @@
   <div>
     <strong>Author:</strong>
     <%= post.user.username %>
+  </div>
+
+  <div>
+    <%= post.body %>
   </div>
 
   <div>
