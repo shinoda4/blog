@@ -68,3 +68,7 @@ group :test do
 end
 
 gem "devise", "~> 4.9"
+group :development, :test do
+  gem 'rspec-rails', '~> 8.0.0'
+  gem "rails-controller-testing"
+end
